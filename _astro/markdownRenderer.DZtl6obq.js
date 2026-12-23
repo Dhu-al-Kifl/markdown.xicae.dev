@@ -1,0 +1,20 @@
+var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),s=(e,n)=>{let r={};for(var i in e)t(r,i,{get:e[i],enumerable:!0});return n||t(r,Symbol.toStringTag,{value:`Module`}),r},c=(e,i,o,s)=>{if(i&&typeof i==`object`||typeof i==`function`)for(var c=r(i),l=0,u=c.length,d;l<u;l++)d=c[l],!a.call(e,d)&&d!==o&&t(e,d,{get:(e=>i[e]).bind(null,d),enumerable:!(s=n(i,d))||s.enumerable});return e},l=(n,r,o)=>(o=n==null?{}:e(i(n)),c(r||!n||!n.__esModule||!a.call(n,`default`)?t(o,`default`,{value:n,enumerable:!0}):o,n)),u=(e=>typeof require<`u`?require:typeof Proxy<`u`?new Proxy(e,{get:(e,t)=>(typeof require<`u`?require:e)[t]}):e)(function(e){if(typeof require<`u`)return require.apply(this,arguments);throw Error('Calling `require` for "'+e+"\" in an environment that doesn't expose the `require` function. See https://rolldown.rs/in-depth/bundling-cjs#require-external-modules for more details.")}),d=s({renderMarkdownDocument:()=>m});function f(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`)}function p(e){let t=f(e);return t=t.replace(/`([^`]+)`/g,`<code>$1</code>`),t=t.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(e,t,n)=>{let r=n.trim();return`<a href="${/^(https?:\/\/|\/|#|\.\/)/i.test(r)?r:`#`}" target="_blank" rel="noopener noreferrer">${t}</a>`}),t=t.replace(/\*\*([^*]+)\*\*/g,`<strong>$1</strong>`),t=t.replace(/__([^_]+)__/g,`<strong>$1</strong>`),t=t.replace(/\*([^*]+)\*/g,`<em>$1</em>`),t=t.replace(/_([^_]+)_/g,`<em>$1</em>`),t}function m(e){let t=String(e||``).replace(/\r\n/g,`
+`).split(`
+`),n=[],r=!1,i=[],a=null,o=()=>{a&&=(n.push(`</${a}>`),null)};for(let e of t){if(e.match(/^```(.*)$/)){o(),r?(n.push(`<pre><code>${f(i.join(`
+`))}</code></pre>`),r=!1,i=[]):(r=!0,i=[]);continue}if(r){i.push(e);continue}let t=e.trim();if(!t){o();continue}let s=e.match(/^(#{1,6})\s+(.+)$/);if(s){o();let e=s[1].length;n.push(`<h${e}>${p(s[2])}</h${e}>`);continue}if(/^([-*_]){3,}$/.test(t)){o(),n.push(`<hr />`);continue}let c=e.match(/^>\s?(.*)$/);if(c){o(),n.push(`<blockquote>${p(c[1])}</blockquote>`);continue}let l=e.match(/^\s*[-*+]\s+(.+)$/);if(l){a!==`ul`&&(o(),a=`ul`,n.push(`<ul>`)),n.push(`<li>${p(l[1])}</li>`);continue}let u=e.match(/^\s*\d+\.\s+(.+)$/);u?(a!==`ol`&&(o(),a=`ol`,n.push(`<ol>`)),n.push(`<li>${p(u[1])}</li>`)):(o(),n.push(`<p>${p(e)}</p>`))}return r&&n.push(`<pre><code>${f(i.join(`
+`))}</code></pre>`),o(),`<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    :root{color-scheme:dark;}
+    body{margin:0;padding:20px 24px;background:#07080c;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;line-height:1.65;font-size:14px;overflow-wrap:anywhere;}
+    h1,h2,h3,h4{color:#fff;font-weight:700;margin:1.1em 0 0.45em;line-height:1.25;}
+    h1{font-size:1.55em;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.3em;}
+    h2{font-size:1.25em;} h3{font-size:1.08em;}
+    p{margin:.6em 0;color:#d4d4d8;}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);padding:1px 5px;border-radius:5px;color:#34d399;}
+    pre{background:#0b0e14;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;overflow:auto;margin:.8em 0;}
+    pre code{background:none;border:none;padding:0;color:#e4e4e7;}
+    blockquote{margin:.75em 0;padding:.3em .9em;border-left:3px solid #10b981;background:rgba(16,185,129,.06);color:#a1a1aa;border-radius:0 8px 8px 0;}
+    ul,ol{margin:.55em 0;padding-left:1.5em;color:#d4d4d8;} li{margin:.2em 0;}
+    a{color:#34d399;text-decoration:none;} a:hover{text-decoration:underline;}
+    hr{border:none;border-top:1px solid rgba(255,255,255,.1);margin:1.2em 0;}
+  </style></head><body>${n.join(`
+`)||`<p style="color:#71717a;">Empty Markdown document</p>`}</body></html>`}export{u as a,s as i,m as n,l as o,o as r,d as t};
